@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you reference this work, please cite it as follows."
+title: "Bitcoin.xp: A Multi-View Architecture for Bitcoin's Post-Quantum Transition"
+authors:
+  - family-names: Reyna
+    given-names: Braulio
+    email: braulio.reyna.ai@gmail.com
+version: "1.0"
+date-released: 2026-12-07
+license: CC-BY-4.0
+type: other
+keywords:
+  - Bitcoin
+  - Post-quantum transition
+  - Quantum computing
+  - Blockchain
+  - Multi-view architecture
+  - Consensus
+  - Bitcoin.xp

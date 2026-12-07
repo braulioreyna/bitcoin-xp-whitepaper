@@ -1,0 +1,785 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,graphicx,booktabs,longtable,array,calc,float,microtype}
+\usepackage[inkscapelatex=false]{svg}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\DeclareBibliographyDriver{misc}{
+    \printtext{\href{\thefield{url}}{\textcolor{black}{\printfield{title}}}}
+    \finentry
+}
+\DeclareFieldFormat{title}{#1}
+\usepackage[colorlinks=true,allcolors=blue,pdfauthor={Braulio Reyna},pdftitle={Bitcoin.xp: A Multi-View Architecture for Bitcoin's Post-Quantum Transition}]
+{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.2}
+\title{\textbf{Bitcoin.xp: A Multi-View Architecture for Bitcoin's Post-Quantum Transition}}
+\author{
+    Braulio Reyna\\
+    \small\href{mailto:braulio.reyna.ai@gmail.com}
+    {\textcolor{black}{\texttt{braulio.reyna.ai@gmail.com}}}
+}
+\date{December 7, 2026 $\cdot$ Version 1.0}
+\begin{document}
+\maketitle
+\section*{Abstract}
+
+Bitcoin eliminates the need for a central authority, establishing a
+monetary system governed by transparent rules and voluntary
+participation, but this decentralization can complicate urgent and
+sensitive decisions. The post-quantum transition illustrates this
+challenge: while the community may agree on technical upgrades, it may
+disagree on the ownership of unmigrated coins. Such deadlocks can create
+uncertainty among stakeholders, undermine confidence in
+Bitcoin's future, and potentially trigger policy-driven
+contentious hard forks.
+
+This paper proposes Bitcoin.xp, a Multi-View architecture designed to
+accommodate different community visions within a shared blockchain
+system, without relying on central authority, privileged groups, or
+influential individuals to impose a single outcome. Rather than forcing
+consensus on disputed ownership policies, Bitcoin.xp establishes
+deterministic rules for multiple ledger views in advance, making the
+possible outcomes of a post-quantum transition transparent before Q-day.
+
+Under the proposed model, two monetary representations coexist: Bitcoin
+(BTC), recognized by both views, and Bitcoin-Q (BTCQ), recognized
+exclusively by the more permissive view. The market determines the
+economic value and adoption of BTCQ, while any future decision to merge
+BTCQ into BTC remains subject to community consensus. These decisions
+can evolve over time without requiring an immediate resolution during a
+potential quantum emergency.
+
+Bitcoin.xp does not eliminate disagreement; it seeks to contain its
+consequences. By separating shared blockchain infrastructure from
+competing ownership interpretations, it aims to preserve
+Bitcoin's decentralized nature, reduce uncertainty
+surrounding its post-quantum future, and mitigate the risk of
+contentious hard forks. Its guiding principle is consensus on
+coexistence, not necessarily consensus on ownership.
+
+\section{Introduction}\label{introduction}
+
+\subsection{Decentralization and the Post-Quantum
+Dilemma}\label{decentralization-and-the-post-quantum-dilemma}
+
+Bitcoin's absence of central authority protects its
+independence and credibility. No institution or individual can
+unilaterally determine its future. Yet this same characteristic
+complicates urgent decisions when stakeholders disagree on fundamental
+principles. This is an inherent consequence of decentralization, not
+necessarily a weakness to be corrected through centralized
+governance.\supercite{ref1}
+
+Cryptographically relevant quantum computers may eventually compromise
+Bitcoin's existing digital signature schemes. The
+transition presents two distinct challenges: selecting quantum-resistant
+cryptography and determining the treatment of vulnerable coins whose
+owners fail to migrate. The former can be evaluated through security,
+performance and compatibility criteria; the latter raises questions of
+property rights, monetary integrity and spending
+rights.\supercite{ref2,ref3}
+
+Two representative ownership visions illustrate the dilemma:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2584}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7416}}@{}}
+\toprule
+\textbf{Vision} & \textbf{Ownership policy} \\
+\midrule
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+VA (restrictive) & Unmigrated vulnerable coins should become unspendable
+after a predefined milestone, preventing their appropriation through
+quantum attacks. \\
+VB (permissive) & Unmigrated coins should remain spendable under
+applicable protocol rules, preserving existing spending rights. \\
+\end{longtable}
+
+The restrictive policy prioritizes protection against appropriation
+through compromised signatures, while the permissive policy prioritizes
+continuity of protocol-defined spending rights. Neither position
+necessarily reflects a disagreement about the urgency of cryptographic
+migration. The difficulty is that their preferred outcomes cannot both
+be expressed through an undifferentiated monetary asset.
+
+Both visions may arise from legitimate interpretations of
+Bitcoin's principles. Agreement on the technical
+transition does not imply agreement on these incompatible ownership
+outcomes.\supercite{ref3}
+
+\subsection{The Cost of Consensus
+Deadlock}\label{the-cost-of-consensus-deadlock}
+
+An uncertain external threat makes prolonged disagreement particularly
+costly. Owners, miners, exchanges, custodians and investors may not know
+whether vulnerable coins will remain spendable or whether competing
+policies will produce separate versions of Bitcoin. Such uncertainty
+could undermine confidence in its monetary integrity before a practical
+quantum attack becomes possible. Contentious hard forks could fragment
+its blockchain, economic ecosystem and community.
+
+This uncertainty extends beyond the owners of vulnerable coins.
+Exchanges and custodians must anticipate which assets they will support,
+miners must anticipate which rules they will enforce, and other
+participants must assess whether the monetary system will remain
+unified. A predetermined framework cannot remove these risks entirely,
+but it can clarify the intended response.\supercite{ref3}
+
+The problem is not merely disagreement, but the absence of a predictable
+framework for accommodating it. Must Bitcoin settle every ownership
+controversy before preparing for Q-day? Must incompatible ownership
+policies necessarily result in competing blockchain histories?
+
+\subsection{Consensus on
+Coexistence}\label{consensus-on-coexistence}
+
+Bitcoin.xp proposes a Multi-View architecture that separates common
+protocol validation from economic recognition. All validating nodes
+maintain the same blockchain and logical UTXO state; participants may
+nevertheless recognize different monetary components. BTC is recognized
+by both visions, whereas Bitcoin-Q (BTCQ) is recognized exclusively by
+VB. No central authority or privileged group is required to determine
+which vision should prevail.
+
+The protocol establishes the treatment of eligible unmigrated coins in
+advance. Markets determine BTCQ adoption and valuation, while any future
+consolidation remains subject to community consensus. This separates
+uncertainty about future economic outcomes from uncertainty about the
+rules governing them.
+
+The proposal is specifically concerned with the post-quantum ownership
+dilemma. It neither replaces research into quantum-resistant
+cryptography nor proposes a universal solution to consensus disputes.
+Its guiding principle is consensus on coexistence, not necessarily
+consensus on ownership.
+
+\subsection{Related Work}\label{related-work}
+
+Existing proposals address different aspects of the transition. BIP 360
+reduces long-exposure risks through a new output type, without itself
+introducing post-quantum signatures.\supercite{ref4} BIP 361
+proposes staged restrictions on legacy signatures with quantum-safe
+rescue mechanisms.\supercite{ref5} Hourglass and its revised
+version limit the rate of spending from vulnerable P2PK outputs rather
+than introducing a separate monetary
+asset.\supercite{ref6,ref7}
+
+Other approaches seek to preserve legitimate ownership through advance
+commitments, collateral-backed spending challenges, or additional
+authentication and protective
+recovery.\supercite{ref8,ref9,ref10} These mechanisms may
+complement migration but do not resolve competing monetary recognition
+policies in the manner proposed here.
+
+A recent proposal for a pre-announced, opt-in chain split explicitly
+accommodates restrictive and permissive policies through separate
+chains.\supercite{ref11} Bitcoin.xp shares its objective of
+establishing outcomes in advance but seeks to avoid the duplication of
+balances and fragmentation of mining infrastructure associated with
+chain separation.
+
+Multi-asset representation on Bitcoin is an established concept,
+exemplified by the Open Assets Protocol, which implements asset issuance
+and transfers as an overlay.\supercite{ref12} Bitcoin.xp
+instead proposes consensus-enforced reclassification of existing
+monetary units. To the best of the author's knowledge,
+the reviewed post-quantum proposals do not combine nested monetary
+recognition, asset isolation, monetary conservation and shared mining
+within one Bitcoin consensus framework. This architectural synthesis,
+rather than a new cryptographic primitive, is the distinctive
+contribution of Bitcoin.xp.
+
+\section{Multi-View Blockchain
+Architecture}\label{multi-view-blockchain-architecture}
+
+\subsection{Shared Infrastructure and Minimal Architectural
+Change}\label{shared-infrastructure-and-minimal-architectural-change}
+
+Bitcoin.xp retains one blockchain, one consensus protocol, one logical
+UTXO set and common mining infrastructure. All fully validating nodes
+enforce the same rules for both transaction classes. Different visions
+are expressed through economic recognition rather than independent
+ledger execution or competing block validity rules.
+
+The Principle of Minimal Architectural Change requires that new
+mechanisms justify their complexity. Bitcoin's
+proof-of-work, difficulty adjustment, transaction ordering, UTXO
+processing, authorization, double-spending prevention and chain
+selection remain fundamental. The proposed extensions concern asset
+classification, conditional BTCQ emergence, asset-specific fees and
+rewards, and optional atomic pairing.\supercite{ref1}
+
+\begin{figure}[H]
+    \centering
+    \includesvg[width=0.7\linewidth]{figures/image1}
+    \caption{Bitcoin.xp architecture}
+    \label{fig:architecture}
+    \small\emph{All network participants share the same blockchain, consensus
+    protocol, and UTXO state. Economic participants selectively recognize
+    monetary assets according to their preferred vision.}
+\end{figure}
+
+\subsection{Transaction Classification and UTXO
+Management}\label{transaction-classification-and-utxo-management}
+
+Each spendable output is classified as BTC or BTCQ, either explicitly
+encoded or deterministically derived from consensus rules. VA
+transactions transfer BTC; VB transactions transfer BTCQ, including the
+exceptional initial spend of eligible unmigrated coins. Both classes are
+recorded and validated on the same blockchain.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3288}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2927}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3785}}@{}}
+\toprule
+\textbf{Input classification} & \textbf{Output classification} & \textbf{Validity} \\
+\midrule
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BTC & BTC & Permitted, subject to eligibility \\
+BTCQ & BTCQ & Permitted \\
+BTCQ & BTC & Prohibited \\
+Ordinary BTC & BTCQ & Prohibited \\
+Eligible unmigrated BTC & BTCQ & Permitted after activation \\
+\end{longtable}
+
+Ordinary transactions conserve value within their asset classification,
+including fees. The exceptional transition reclassifies eligible inputs
+into BTCQ and cannot create additional monetary units. The common UTXO
+set prevents the same output from being spent under both visions.
+
+\subsection{Emergence of Bitcoin-Q}\label{emergence-of-bitcoin-q}
+
+Before policy activation, all existing valid UTXOs remain BTC. After a
+predefined milestone, designated unmigrated vulnerable outputs become
+ineligible for ordinary VA spends but may be spent through VB
+transactions. BTCQ emerges only when such a spend occurs, not merely
+when Bitcoin.xp is deployed.
+
+Suppose a vulnerable UTXO containing 100 BTC remains unmigrated. After
+activation, a quantum attacker satisfying its authorization conditions
+transfers 50 units to a recipient and retains 50. Ignoring fees, both
+outputs are classified as BTCQ.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule
+\textbf{Participant} & \textbf{VA recognition} & \textbf{VB recognition} \\
+\midrule
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Attacker & 0 BTC & 50 BTCQ \\
+Recipient & 0 BTC & 50 BTCQ \\
+\end{longtable}
+
+The original UTXO is consumed once in the common state. VA excludes the
+disputed units from its recognized spendable supply; VB recognizes their
+continued circulation. The transaction is valid under the shared
+protocol regardless of individual economic recognition. The
+classification applies equally to an original owner satisfying the same
+authorization conditions.
+
+\subsection{Mixed-Asset Payments}\label{mixed-asset-payments}
+
+A composite payment is represented by two independently authorized
+transactions rather than a new multi-asset transaction format. If Alice
+wishes to transfer 80 BTC and 20 BTCQ to Bob, her wallet constructs a VA
+transaction transferring 80 BTC and a VB transaction transferring 20
+BTCQ. Each has its own inputs, outputs and fee. Ignoring fees,
+Bob's VA wallet recognizes 80 BTC, while his VB wallet
+recognizes 80 BTC and 20 BTCQ.
+
+The two transactions are not overlapping representations of the same
+payment. In particular, the VB component transfers only the 20 BTCQ, not
+the full nominal amount of 100 units. This avoids redundant outputs and
+independent ledger projections. A wallet may display a composite payment
+as a single user-facing operation while retaining separate asset
+accounting.
+
+The sender specifies separate fee rates for the two transactions,
+manually or through wallet estimation. The wallet may present both
+components as one payment without combining the two asset balances into
+a single denomination.
+
+\subsection{Atomic Settlement of Composite
+Payments}\label{atomic-settlement-of-composite-payments}
+
+Independent inclusion may result in partial settlement: one component
+can confirm while the other remains unconfirmed. Bitcoin.xp therefore
+proposes optional atomic transaction pairing, requiring both components
+to appear in the same block when atomic settlement is requested.
+Standalone transactions remain permitted.
+
+Let $U_{\mathrm{VA}}$ and $U_{\mathrm{VB}}$ denote the canonical unsigned bodies of the two
+transactions, excluding authorization data and the PairID field. The
+shared commitment is conceptually defined as:
+
+\[\mathrm{PairID}=\mathrm{SHA256}(U_{\mathrm{VA}}\parallel U_{\mathrm{VB}})\]
+
+The serialization must be unambiguous and the order fixed (VA followed
+by VB). The final specification should employ domain separation. The
+wallet constructs both unsigned bodies, calculates PairID, inserts it
+into each transaction, and independently authorizes each transaction
+with signatures committing to PairID. Both signed transactions are then
+broadcast. Each retains its own transaction identifier; the shared
+commitment avoids circular references between final transaction
+identifiers.
+
+\begin{figure}[H]
+    \centering
+    \includesvg[width=0.85\linewidth]{figures/image2}
+    \caption{Atomic composite payment construction}
+    \label{fig:atomic-pairing}
+    \small\emph{Two independently authorized transactions are bound by a shared
+    PairID and settled atomically within the same block.}
+\end{figure}
+
+The commitment covers the intended transaction contents rather than
+merely assigning a shared identifier. A random identifier alone would
+not establish that the partner has the intended inputs and outputs.
+Excluding authorization data and the pairing field allows the commitment
+to be calculated before signing, while requiring authorization to commit
+to PairID prevents the pairing constraint from being removed without
+invalidating that authorization.
+
+For every paired transaction, validators must find exactly one
+opposite-class partner in the same block, verify the matching PairID,
+reconstruct the commitment from both unsigned bodies, and validate both
+transactions under all applicable consensus rules.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7207}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2793}}@{}}
+\toprule
+\textbf{Block contents} & \textbf{Pairing validity} \\
+\midrule
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Both valid partners with correct commitment & Valid \\
+Only one partner & Invalid \\
+Incorrect commitment or invalid partner & Invalid \\
+Neither partner & Valid \\
+\end{longtable}
+
+These conditions supplement ordinary block validation. Atomicity is
+preserved across reorganizations because replacement blocks must satisfy
+the same rules. It does not imply stronger finality than ordinary
+Bitcoin confirmation. Wallets may enable pairing by default for
+composite payments while allowing independent settlement when
+appropriate.
+
+\subsection{Vision-Neutral Mining}\label{vision-neutral-mining}
+
+Miners need not adopt a particular economic vision. Both transaction
+classes compete for inclusion under the same consensus and block
+resource constraints. VA fees are denominated in BTC, VB fees in BTCQ,
+and the ordinary block subsidy remains BTC. Initial BTCQ emergence fees
+are likewise classified as BTCQ.
+
+\[\text{Block reward}=\text{BTC subsidy}+\text{BTC fees}+\text{BTCQ fees}\]
+
+For illustration, a block with a subsidy of 3.125 BTC, BTC fees of 0.050
+BTC and BTCQ fees of 0.030 BTCQ may reward its miner with 3.175 BTC and
+0.030 BTCQ. These are separate monetary amounts, not a single reward of
+3.205 BTC.
+
+Coinbase outputs must preserve asset classifications and independently
+respect the permitted reward for each asset. Miners may assess fees
+using their market values and must select atomic pairs together. No
+separate proof-of-work network or vision-specific block production is
+required.
+
+\subsection{Wallet-Level Vision
+Recognition}\label{wallet-level-vision-recognition}
+
+A VA wallet recognizes spendable BTC outputs only. A VB wallet
+recognizes BTC and BTCQ as separate balances. Exchanges, merchants and
+custodians may independently choose whether to support BTCQ. Fully
+validating nodes, however, must enforce the rules for both transaction
+classes regardless of the operator's economic
+preference. Rejecting BTCQ economically is distinct from rejecting
+blocks containing valid BTCQ transactions.
+
+\subsection{Backward Compatibility}\label{backward-compatibility}
+
+Bitcoin.xp is designed with soft-fork compatibility in mind. By
+retaining Bitcoin's existing transaction structure,
+deriving monetary asset classifications deterministically, and embedding
+PairID commitments within existing transaction data mechanisms, the
+proposed architectural extensions can potentially be implemented as
+additional consensus restrictions. Legacy nodes may therefore continue
+accepting valid Bitcoin.xp blocks even after the emergence of BTCQ,
+without recognizing the distinction between BTC and BTCQ or enforcing
+the additional validation rules.
+
+The use of existing data-carrying fields for PairID commitments is a
+proposed implementation approach rather than a prescribed requirement.
+Its adoption, or the selection of an alternative mechanism, remains
+subject to technical evaluation and community consensus. Formal
+verification of soft-fork compatibility remains an implementation
+objective.
+
+Existing Bitcoin data-carrying outputs, including OP\_RETURN markers
+used by Open Assets, provide a precedent for embedding metadata without
+changing transaction serialization.\supercite{ref12} This
+precedent does not establish the consensus compatibility of Bitcoin.xp
+itself.
+
+\section{Monetary Model and Market
+Dynamics}\label{monetary-model-and-market-dynamics}
+
+\subsection{Monetary Relationship and
+Conservation}\label{monetary-relationship-and-conservation}
+
+VA recognizes BTC; VB recognizes BTC and BTCQ. BTC remains a common
+medium of exchange between participants of either vision. Unlike a
+contentious fork that duplicates balances across chains, Bitcoin.xp
+reclassifies disputed units without duplicating them.
+
+Let $S_0$ denote issued monetary supply and $S_{\mathrm{BTC}}$ and $S_{\mathrm{BTCQ}}$ the
+classified supplies. Ignoring destroyed or otherwise unclaimed monetary
+units:
+
+\[S_0=S_{\mathrm{BTC}}+S_{\mathrm{BTCQ}}\]
+
+For example, an issued supply of 20 million units may become 18 million
+BTC and 2 million BTCQ following reclassification. The total remains 20
+million; future subsidies remain BTC. Classified supply must be
+distinguished from circulating or spendable supply. After policy
+activation, eligible unmigrated UTXOs retain their original BTC
+classification but become ineligible for VA spending. Their monetary
+units are reclassified as BTCQ only upon a valid VB spend. This
+distinction preserves monetary conservation without requiring immediate
+reclassification of all eligible UTXOs at activation.
+
+\begin{figure}[H]
+    \centering
+    \includesvg[width=0.8\linewidth]{figures/image3}
+    \caption{Monetary evolution of Bitcoin.xp}
+    \label{fig:monetary-evolution}
+\end{figure}
+
+\subsection{Independent Market
+Valuation}\label{independent-market-valuation}
+
+The protocol defines no exchange rate between BTC and BTCQ. Let $P_{\mathrm{BTC}}$
+and $P_{\mathrm{BTCQ}}$ be their prices in a common reference currency. Using
+consistently defined supply quantities, the aggregate valuation
+recognized by each vision is:
+
+\[\begin{aligned} M_{\mathrm{VA}}&=S_{\mathrm{BTC}}\times P_{\mathrm{BTC}}\\ M_{\mathrm{VB}}&=S_{\mathrm{BTC}}\times P_{\mathrm{BTC}}+S_{\mathrm{BTCQ}}\times P_{\mathrm{BTCQ}}\end{aligned}\]
+
+These valuations must not be added together because BTC is common to
+both visions. The following hypothetical example illustrates the
+distinction, rather than forecasting prices.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule
+\textbf{Asset} & \textbf{Supply} & \textbf{Unit price} & \textbf{Valuation} \\
+\midrule
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BTC & 18 million & \$100,000 & \$1.8 trillion \\
+BTCQ & 2 million & \$20,000 & \$40 billion \\
+\end{longtable}
+
+Exchanges may decide whether to list BTCQ, merchants whether to accept
+it, and custodians whether to provide support. The protocol does not
+require these participants to adopt the same vision. A market with
+limited BTCQ adoption may therefore continue to operate predominantly
+through BTC without removing BTCQ from the protocol.
+
+VA recognizes \$1.8 trillion and VB recognizes \$1.84 trillion in this
+example. The relative valuation ratio R = $P_{\mathrm{BTCQ}}$ / $P_{\mathrm{BTC}}$ may indicate
+economic acceptance. Price convergence may reflect increasing
+acceptance; a persistent discount may reflect limited acceptance, and
+marginalization may leave BTCQ economically insignificant despite
+protocol support. Prices also reflect liquidity, regulation, custody and
+speculation, so the ratio is not a definitive measure of ideological
+support.
+
+\subsection{Asset Classification, Fungibility, and Economic
+Neutrality}\label{asset-classification-fungibility-and-economic-neutrality}
+
+A potential objection is that explicitly separating BTCQ from BTC
+stigmatizes disputed units and makes their economic marginalization
+nearly inevitable. This concern is legitimate: BTC is recognized by both
+visions, and explicit classification may reinforce its advantage.
+
+However, the absence of asset classification does not prevent
+discrimination. Bitcoin's transparent history permits
+tracing UTXO ancestry and identifying connections to vulnerable coins,
+although attribution of particular units after mixed-input transactions
+may be ambiguous. Under a conventional permissive policy, economic
+participants could independently reject such outputs, leading to
+inconsistent provenance policies and deterioration of
+fungibility.\supercite{ref1,ref12}
+
+Bitcoin.xp replaces ambiguity concerning the disputed classification
+with deterministic rules and provides BTCQ with a defined monetary
+identity within common mining infrastructure. It should be evaluated
+against the full range of alternatives, not an assumption that
+unrestricted permissive circulation would prevail without opposition.
+Compared with freezing, it preserves a route to circulation; compared
+with a contentious fork, it preserves shared infrastructure; compared
+with informal blacklisting, it provides a common basis for recognition.
+
+Bitcoin.xp does not guarantee equal economic conditions or the success
+of BTCQ. Its objective is to preserve the possibility of adoption
+without imposing recognition. The freedom to recognize BTCQ must coexist
+with the freedom not to recognize it.
+
+\subsection{Transaction Fee Markets}\label{transaction-fee-markets}
+
+Separate fee rates reflect the distinct asset denominations. Since both
+classes consume shared blockspace, miners may compare the economic value
+of fees. For an atomic pair with fees $F_{\mathrm{BTC}}$ and $F_{\mathrm{BTCQ}}$ and combined
+virtual size W:
+
+\[\text{Economic fee rate}=\frac{F_{\mathrm{BTC}}\times P_{\mathrm{BTC}}+F_{\mathrm{BTCQ}}\times P_{\mathrm{BTCQ}}}{W}\]
+
+If BTCQ trades at 20\% of BTC's price, a BTCQ fee rate
+five times the BTC fee rate has equivalent quoted market value per
+virtual byte, assuming both assets can be realized at those prices.
+These calculations are miner selection policy, not consensus rules; no
+protocol price oracle is required.
+
+\subsection{Potential Consolidation}\label{potential-consolidation}
+
+If the community eventually agrees to recognize BTCQ as ordinary BTC, a
+future protocol upgrade may remove the disputed classification without
+increasing the combined monetary supply. Price parity alone does not
+authorize consolidation, and a discount does not require removal. Until
+explicit consensus and corresponding rules are adopted, BTCQ-to-BTC
+conversion remains prohibited.
+
+A future merger is an opportunity for consensus, not a condition of the
+successful operation of Bitcoin.xp. Deferring this decision allows the
+community to evaluate technological developments and actual market
+behavior rather than relying exclusively on expectations formed before
+Q-day.
+
+The protocol defines the rules, the market determines adoption, and the
+community determines consolidation. No mandatory conversion deadline or
+market-price threshold is proposed. Coexistence may be temporary or
+indefinite.
+
+\section{Post-Quantum Transition
+Scenarios}\label{post-quantum-transition-scenarios}
+
+Bitcoin.xp is intended to be deployed before a practical quantum threat.
+Deployment and policy activation are distinct: the migration period
+allows owners to move vulnerable coins to quantum-resistant outputs,
+while activation is governed by objectively verifiable conditions such
+as a designated block height, not a discretionary declaration of
+Q-day.\supercite{ref5,ref11}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule
+\textbf{Scenario} & \textbf{Protocol or economic outcome} \\
+\midrule
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Policy not activated & Both visions recognize ordinary BTC. \\
+Complete eligible migration & No BTCQ emerges. \\
+Eligible unmigrated coins remain unspent & Ordinary spendability is
+restricted. \\
+Eligible unmigrated coins validly spent after activation & BTCQ emerges
+regardless of spender identity. \\
+Limited BTCQ acceptance & BTCQ may remain economically marginal. \\
+Substantial BTCQ acceptance & Both assets may circulate economically. \\
+Consensus on consolidation & A future upgrade may consolidate BTCQ. \\
+Continued disagreement & Both visions may coexist indefinitely. \\
+\end{longtable}
+
+Incomplete migration alone does not create circulating BTCQ: the
+eligible output must be spent under the predefined VB rules. If no such
+spend occurs, the disputed monetary component remains absent. This
+distinction also means that the activation milestone is not itself a
+claim that a quantum attack has occurred.
+
+The absence of BTCQ may represent a successful transition rather than a
+failure of the architecture. Once the rules are adopted, these scenarios
+do not inherently require competing blockchain histories. Bitcoin.xp
+cannot predict Q-day, migration success or market acceptance, but it
+seeks to establish the protocol response before an emergency.
+
+\section{Security Considerations and
+Limitations}\label{security-considerations-and-limitations}
+
+\subsection{Cryptographic Security and Activation
+Risks}\label{cryptographic-security-and-activation-risks}
+
+Bitcoin.xp complements rather than replaces quantum-resistant
+cryptography. It cannot reliably distinguish an original owner from an
+attacker satisfying compromised authorization conditions. BTCQ
+classification isolates disputed units but does not prevent their
+unauthorized appropriation. Subsequent BTCQ ownership must also be
+protected by appropriate quantum-resistant authorization.
+
+A practical quantum breakthrough may occur before it becomes publicly
+known. Premature activation may restrict owners before adequate
+migration opportunities; delayed activation may allow compromised spends
+to enter ordinary BTC circulation. The architecture cannot retroactively
+identify all unauthorized pre-activation transactions. Eligibility
+criteria, migration periods and activation conditions therefore require
+independent technical analysis and community
+agreement.\supercite{ref2,ref5}
+
+\subsection{Asset Isolation and Monetary
+Integrity}\label{asset-isolation-and-monetary-integrity}
+
+Consensus must enforce deterministic asset classification, prohibit
+unauthorized conversion, prevent double spending across classes and
+preserve monetary conservation. Initial BTCQ emergence must be limited
+to eligible inputs. Coinbase validation must separately cap BTC outputs
+at the permitted subsidy plus BTC fees and BTCQ outputs at BTCQ fees,
+with ordinary coinbase maturity rules preserved. Asset isolation is a
+consensus requirement, not a wallet convention.
+
+\subsection{Atomic Pairing Security}\label{atomic-pairing-security}
+
+PairID must bind the exact unsigned bodies and be covered by the
+relevant spending authorizations. Canonical serialization, domain
+separation and signature commitment rules require formal specification.
+Nodes must reject missing, substituted or invalid partners. Changing a
+committed body to increase fees requires recalculating PairID and
+renewing authorizations for both transactions.
+
+Relay, mempool management, fee replacement and block construction must
+accommodate pairs without introducing disproportionate memory or
+computational costs. Joint inclusion is not a guarantee of stronger
+finality, and atomic pairing remains subject to proof-of-work
+reorganizations.
+
+\subsection{Shared Resources and Economic
+Security}\label{shared-resources-and-economic-security}
+
+Common mining avoids the need to divide proof-of-work infrastructure,
+but does not guarantee equal transaction inclusion. Low BTCQ valuation
+may reduce miner incentives and delay VB confirmations. BTCQ activity
+also consumes shared blockspace and may affect BTC fees and confirmation
+times. Existing resource limits apply to both classes; additional
+validation costs and denial-of-service risks must be evaluated. Monetary
+isolation does not eliminate operational or economic interactions.
+
+\subsection{Governance Limitations}\label{governance-limitations}
+
+Bitcoin.xp does not eliminate the need for consensus. VA participants
+must accept valid BTCQ transactions in the common blockchain even if
+they reject BTCQ economically; VB participants must accept the
+separation of disputed units from ordinary BTC. Either compromise may be
+unacceptable to some stakeholders. The architecture cannot guarantee
+economic neutrality, universal acceptance or the prevention of
+contentious hard forks. Its objective is to reduce the necessity of
+fragmentation arising from the ownership dispute.
+
+\subsection{Implementation
+Challenges}\label{implementation-challenges}
+
+The proposal is conceptual, not a complete protocol specification.
+Further research must address vulnerable UTXO eligibility, asset
+representation, post-quantum authorization, fee and coinbase validation,
+PairID serialization, relay and replacement, resource overhead,
+deployment compatibility and potential consolidation. Economic
+continuity does not establish whether deployment can occur through a
+soft fork or requires a hard fork. Independent review, security analysis
+and economic modeling are needed to compare the additional complexity
+against alternative ownership policies.
+
+By maintaining a single logical UTXO set with deterministic asset
+classifications, Bitcoin.xp seeks to preserve the computational
+efficiency of conventional Bitcoin. Asset-specific balance calculation,
+UTXO retrieval, and transaction validation are expected to require
+limited additional computational and storage resources. Compatibility
+with lightweight clients and simplified payment verification remains an
+important implementation objective, particularly regarding efficient
+verification of monetary asset classifications without requiring full
+transaction ancestry traversal. The actual computational, storage, and
+communication overhead will be evaluated through proof-of-concept
+implementation and comparative benchmarking.
+
+Conventional simplified payment verification and compact block filters
+provide a starting point for lightweight
+clients.\supercite{ref1,ref13,ref14} Transaction discovery
+and inclusion proofs do not independently establish asset classification
+or current spendability. Efficient asset-aware verification under
+clearly defined security assumptions remains an open implementation
+question.
+
+\subsection{Planned Proof of
+Concept}\label{planned-proof-of-concept}
+
+As an initial step toward evaluating the technical feasibility of
+Bitcoin.xp, a minimal proof-of-concept implementation is planned using
+Bitcoin's existing architectural and cryptographic
+mechanisms. Rather than implementing a specific post-quantum
+cryptographic solution, the proof of concept will simulate the
+activation of competing ownership policies and demonstrate the
+coexistence of VA and VB within a shared blockchain, unified consensus
+protocol, and common UTXO set.
+
+The primary objective is to evaluate the feasibility of the multi-view
+architecture, including asset classification, monetary conservation,
+asset isolation, atomic transaction pairing, and vision-neutral mining,
+while assessing the extent of architectural modifications required.
+
+The evaluation should examine the extent of changes to consensus
+validation, UTXO storage, transaction relay, mining and wallet software.
+In particular, it should test both valid transactions and prohibited
+transitions, incomplete atomic pairs, asset-specific reward limits and
+reorganizations. These tests would provide preliminary evidence for the
+Principle of Minimal Architectural Change.
+
+Such a prototype would demonstrate architectural feasibility in tested
+scenarios, not establish production-level security or community
+acceptance.
+
+\section{Conclusion}\label{conclusion}
+
+Bitcoin's post-quantum transition presents both a
+cryptographic challenge and a potentially contentious ownership dilemma.
+Bitcoin.xp proposes a common architecture under which competing
+ownership visions can coexist without duplicating monetary supply or
+requiring separate blockchain histories.
+
+By distinguishing BTC from BTCQ, the architecture allows voluntary
+economic recognition while establishing deterministic protocol rules in
+advance. Markets determine adoption and valuation; future consolidation
+remains subject to community consensus. Neither decision must be settled
+under the pressure of an imminent quantum threat.
+
+Bitcoin.xp does not eliminate disagreement or replace quantum-resistant
+cryptography. Its objective is to reduce governance uncertainty and the
+risk of policy-driven fragmentation while preserving
+Bitcoin's decentralized nature. The proposal remains
+open to independent review and evaluation through a minimal proof of
+concept.
+
+\textit{Consensus on coexistence, not necessarily consensus on ownership.}
+
+\textit{One blockchain. One consensus. Multiple visions.}
+
+
+\printbibliography[title={References}]
+\end{document}

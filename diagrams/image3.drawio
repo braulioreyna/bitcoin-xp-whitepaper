@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="MYJjl1fcMlAmhAJ2yvuf">
+    <mxGraphModel dx="1078" dy="713" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="light-dark(#FFFFFF,#FAFAFA)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-79" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="88" width="374" x="204" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-69" parent="4xJDE6ORFKJ2ksJQMjpY-79" style="text;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fontFamily=Tahoma;" value="Stage 1 - Conventional Bitcoin" vertex="1">
+          <mxGeometry height="30" width="237" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-70" parent="4xJDE6ORFKJ2ksJQMjpY-79" style="text;whiteSpace=wrap;html=1;fontStyle=0;fontSize=13;fontFamily=Tahoma;" value="Single monetary asset" vertex="1">
+          <mxGeometry height="30" width="237" x="1" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-71" parent="4xJDE6ORFKJ2ksJQMjpY-79" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=light-dark(#000000,#000000);strokeWidth=1;arcSize=18;fontSize=13;fontColor=light-dark(#1B1F24,#1C1F24);fillColor=light-dark(#FFFFFF,#FAFAFA);verticalAlign=middle;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;line-height: 160%;&quot;&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;BTC&lt;/span&gt;&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="373" x="1" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-80" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="88" width="374" x="205" y="333" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-72" parent="4xJDE6ORFKJ2ksJQMjpY-80" style="text;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fontFamily=Tahoma;" value="Stage 2 - Bitcoin.xp deployment" vertex="1">
+          <mxGeometry height="30" width="237" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-73" parent="4xJDE6ORFKJ2ksJQMjpY-80" style="text;whiteSpace=wrap;html=1;fontStyle=0;fontSize=13;fontFamily=Tahoma;" value="VA and VB recognize identical balances" vertex="1">
+          <mxGeometry height="30" width="237" x="1" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-74" parent="4xJDE6ORFKJ2ksJQMjpY-80" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=light-dark(#000000,#000000);strokeWidth=1;arcSize=18;fontSize=13;fontColor=light-dark(#1B1F24,#1C1F24);fillColor=light-dark(#FFFFFF,#FAFAFA);verticalAlign=middle;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;line-height: 160%;&quot;&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;BTC&lt;/span&gt;&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="373" x="1" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-81" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="88" width="372" x="206" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-75" parent="4xJDE6ORFKJ2ksJQMjpY-81" style="text;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fontFamily=Tahoma;" value="Stage 3 - Post-quantum activation" vertex="1">
+          <mxGeometry height="30" width="255" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-76" parent="4xJDE6ORFKJ2ksJQMjpY-81" style="text;whiteSpace=wrap;html=1;fontStyle=0;fontSize=13;fontFamily=Tahoma;" value="BTCQ may emerge from eligible unmigrated coins" vertex="1">
+          <mxGeometry height="30" width="312" x="1" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-77" parent="4xJDE6ORFKJ2ksJQMjpY-81" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=light-dark(#000000,#000000);strokeWidth=1;arcSize=18;fontSize=13;fontColor=light-dark(#1B1F24,#1C1F24);fillColor=light-dark(#FFFFFF,#FAFAFA);verticalAlign=middle;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;line-height: 160%;&quot;&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;BTC&lt;/span&gt;&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="260" x="1" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-78" parent="4xJDE6ORFKJ2ksJQMjpY-81" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=light-dark(#000000,#000000);strokeWidth=1;arcSize=18;fontSize=13;fontColor=light-dark(#1B1F24,#1C1F24);fillColor=light-dark(#BDBDBD,#FAFAFA);verticalAlign=middle;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;line-height: 160%;&quot;&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;BTCQ&lt;/span&gt;&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="108" x="264" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-82" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#545454;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="158" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-83" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#545454;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="158" y="347" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-84" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#545454;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="158" y="459" as="geometry" />
+        </mxCell>
+        <mxCell id="4xJDE6ORFKJ2ksJQMjpY-85" edge="1" parent="1" source="4xJDE6ORFKJ2ksJQMjpY-84" style="endArrow=none;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;strokeColor=#545454;" target="4xJDE6ORFKJ2ksJQMjpY-82" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="165" y="347" as="sourcePoint" />
+            <mxPoint x="418" y="472" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
