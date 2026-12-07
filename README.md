@@ -1,4 +1,5 @@
 # Bitcoin.xp
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24914593.svg)](https://doi.org/10.5281/zenodo.24914593)
 
 ### A Multi-View Architecture for Bitcoin's Post-Quantum Transition
 
@@ -50,6 +51,7 @@ Technical feedback, constructive criticism, and independent review are welcome t
 ## Citation
 
 Reyna, B. (2026). *Bitcoin.xp: A Multi-View Architecture for Bitcoin's Post-Quantum Transition*. Version 1.0.
+https://doi.org/10.5281/zenodo.24914593
 
 ## License
 
