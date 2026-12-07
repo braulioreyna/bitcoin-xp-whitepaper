@@ -22,6 +22,21 @@ Its guiding principle is **consensus on coexistence, not necessarily consensus o
 - [LaTeX source](main.tex)
 - [References](references.bib)
 
+## Building from Source
+
+Requirements:
+
+- TeX Live
+- Biber
+- Inkscape
+- Latexmk
+
+Compile the manuscript using:
+
+    latexmk -pdf -shell-escape main.tex
+
+Alternatively, import the repository into Overleaf and compile using pdfLaTeX.
+
 ## Status
 
 Bitcoin.xp is currently a conceptual architectural proposal. Its technical feasibility, security properties, and backward compatibility remain subject to implementation, testing, and independent review.
